@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartDoc.App/SmartDoc.App.csproj" />
+    <Project Path="src/SmartDoc.Core/SmartDoc.Core.csproj" />
+    <Project Path="src/SmartDoc.SnapshotPoc/SmartDoc.SnapshotPoc.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartDoc.Tests/SmartDoc.Tests.csproj" />
+  </Folder>
+</Solution>

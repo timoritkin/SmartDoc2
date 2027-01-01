@@ -1,0 +1,71 @@
+<Window x:Class="SmartDoc.App.SendEmailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="שליחת מסמכים במייל"
+        Icon="pack://application:,,,/Assets/SmartDoc.ico"
+        Width="720" Height="680"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        Background="#F8FAFC">
+    <Border Margin="16" Padding="18" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="HeaderText" Grid.Row="0" FontSize="20" FontWeight="Bold" Foreground="#1E6091" Margin="0,0,0,12" />
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="כתובת דוא&quot;ל של הנמען *:" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBox x:Name="RecipientBox" FlowDirection="LeftToRight" Margin="0,0,0,12" />
+
+                    <TextBlock Text="נושא ההודעה:" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBox x:Name="SubjectBox" Margin="0,0,0,12" />
+
+                    <TextBlock Text="תוכן ההודעה:" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBox x:Name="BodyBox" AcceptsReturn="True" Height="110" VerticalContentAlignment="Top" TextWrapping="Wrap" Margin="0,0,0,14" />
+
+                    <Border Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="מסמך המטופל המצורף:" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <TextBlock x:Name="PatientDocText" FontSize="12" Foreground="#475569" FlowDirection="LeftToRight" HorizontalAlignment="Right" Margin="0,0,0,8" />
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="SendAsPdfRadio" Content="שלח כקובץ PDF (מומר אוטומטית)" IsChecked="True" Margin="0,0,18,0" />
+                                <RadioButton x:Name="SendAsWordRadio" Content="שלח כקובץ Word (.docx)" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock Text="קבצי PDF נוספים:" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button Content="+ הוסף PDF" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Click="AddPdfButton_Click" />
+                    </DockPanel>
+
+                    <ListBox x:Name="ExtraPdfsList" MinHeight="70" MaxHeight="110" Margin="0,0,0,6" FlowDirection="LeftToRight" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="הסר מסומן" Style="{StaticResource SecondaryButton}" FontSize="12" Padding="10,4" Click="RemovePdfButton_Click" />
+                        <TextBlock x:Name="SizeWarningText" Foreground="#D97706" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Text="היסטוריית שליחה למטופל:" FontWeight="SemiBold" Margin="0,4,0,4" />
+                    <DataGrid x:Name="LogsGrid" AutoGenerateColumns="False" IsReadOnly="True" Height="110" HeadersVisibility="Column" FontSize="12">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="תאריך" Binding="{Binding SentLocalDisplay}" Width="130" />
+                            <DataGridTextColumn Header="נמען" Binding="{Binding Recipient}" Width="160" />
+                            <DataGridTextColumn Header="קבצים" Binding="{Binding AttachedFileNames}" Width="*" />
+                            <DataGridTextColumn Header="סטטוס" Binding="{Binding Status}" Width="130" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,14,0,0">
+                <Button x:Name="SendButton" Content="שלח מייל" Width="130" FontWeight="SemiBold" Click="SendButton_Click" Margin="0,0,10,0" />
+                <Button Content="סגור" Width="90" Style="{StaticResource SecondaryButton}" Click="CloseButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

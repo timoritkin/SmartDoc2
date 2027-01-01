@@ -1,0 +1,181 @@
+<Window x:Class="SmartDoc.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SmartDoc.App"
+        Title="SmartDoc - ניהול מטופלים ומסמכים"
+        Icon="pack://application:,,,/Assets/SmartDoc.ico"
+        Width="1180" Height="740"
+        MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        Background="#F1F5F9">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Top Navigation Bar -->
+        <Border Grid.Row="0" Background="#1E6091" Padding="18,12">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/SmartDocLogo.png"
+                           Width="30" Height="30"
+                           Margin="0,0,10,0"
+                           VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock Text="SmartDoc" FontSize="22" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="0,0,28,0" />
+                    <Button x:Name="NavPatientsBtn" Content="מטופלים" Margin="0,0,8,0" Background="#184E77" Click="NavPatientsBtn_Click" />
+                    <Button x:Name="NavAppointmentsBtn" Content="תורים מהיומן" Margin="0,0,8,0" Background="Transparent" Click="NavAppointmentsBtn_Click" />
+                    <Button x:Name="NavPdfsBtn" Content="Spirometry Report" Margin="0,0,8,0" Background="Transparent" Click="NavPdfsBtn_Click" />
+                    <Button x:Name="NavSettingsBtn" Content="הגדרות" Margin="0,0,8,0" Background="Transparent" Click="NavSettingsBtn_Click" />
+                </StackPanel>
+
+                <Button x:Name="LockButton" Content="נעל תוכנה" DockPanel.Dock="Right" Background="#0F3D5E" Click="LockButton_Click" Visibility="Collapsed" />
+            </DockPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="18">
+            <local:PdfBrowserControl x:Name="MainPdfBrowser" Visibility="Collapsed" />
+            <ContentControl x:Name="AppointmentsHost" Visibility="Collapsed" />
+
+            <Grid x:Name="PatientsView">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" MinWidth="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left (Right in RTL): Search + Patients List -->
+            <Border Grid.Column="0" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="חיפוש מטופל (שם, ת.ז. או טלפון):" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <Button Content="+ הוסף מטופל חדש" DockPanel.Dock="Right" FontWeight="SemiBold" Click="AddPatientButton_Click" />
+                        <TextBox x:Name="SearchBox" Margin="0,0,12,0" TextChanged="SearchBox_TextChanged" />
+                    </DockPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <CheckBox x:Name="NeedsReviewCheck"
+                                  Content="הצג רק מטופלים הדורשים השלמה (ללא תאריך לידה)"
+                                  FontSize="13"
+                                  Checked="NeedsReviewCheck_Changed"
+                                  Unchecked="NeedsReviewCheck_Changed" />
+                        <TextBlock x:Name="CountText" Text="" FontSize="13" Foreground="#64748B" Margin="20,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="PatientsGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E2E8F0"
+                              RowHeight="38"
+                              FontSize="14"
+                              SelectionChanged="PatientsGrid_SelectionChanged"
+                              MouseDoubleClick="PatientsGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="שם מלא" Binding="{Binding FullName}" Width="*" />
+                            <DataGridTextColumn Header="תעודת זהות" Binding="{Binding IdNumber}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                        <Setter Property="HorizontalAlignment" Value="Right" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="טלפון" Binding="{Binding Phone}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                        <Setter Property="HorizontalAlignment" Value="Right" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="תאריך לידה" Binding="{Binding BirthdateDisplay}" Width="110">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                        <Setter Property="HorizontalAlignment" Value="Right" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="גיל" Binding="{Binding AgeDisplay}" Width="60" />
+                            <DataGridTextColumn Header="סטטוס" Binding="{Binding StatusDisplay}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Right (Left in RTL): Patient Details Card -->
+            <Border Grid.Column="2" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="20">
+                <Grid>
+                    <TextBlock x:Name="EmptySelectionText"
+                               Text="בחר מטופל מהרשימה כדי לצפות בפרטים ובמסמך שלו."
+                               FontSize="15" Foreground="#64748B"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               TextWrapping="Wrap" TextAlignment="Center" />
+
+                    <StackPanel x:Name="DetailsPanel" Visibility="Collapsed">
+                        <TextBlock x:Name="DetailNameText" FontSize="22" FontWeight="Bold" Foreground="#0F172A" TextWrapping="Wrap" />
+                        <TextBlock x:Name="DetailStatusText" FontSize="13" Foreground="#D97706" Margin="0,4,0,16" />
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14" Margin="0,0,0,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28" />
+                                    <RowDefinition Height="28" />
+                                    <RowDefinition Height="28" />
+                                    <RowDefinition Height="28" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="תעודת זהות:" FontWeight="SemiBold" Margin="0,0,12,0" />
+                                <TextBlock x:Name="DetailIdText" Grid.Row="0" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Right" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="טלפון:" FontWeight="SemiBold" Margin="0,0,12,0" />
+                                <TextBlock x:Name="DetailPhoneText" Grid.Row="1" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Right" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="תאריך לידה:" FontWeight="SemiBold" Margin="0,0,12,0" />
+                                <TextBlock x:Name="DetailBirthdateText" Grid.Row="2" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Right" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="גיל מחושב:" FontWeight="SemiBold" Margin="0,0,12,0" />
+                                <TextBlock x:Name="DetailAgeText" Grid.Row="3" Grid.Column="1" FontWeight="Bold" Foreground="#1E6091" />
+                            </Grid>
+                        </Border>
+
+                        <Button Content="ערוך פרטי מטופל" Margin="0,0,0,10" Click="EditPatientButton_Click" />
+                        <Button x:Name="OpenDocButton" Content="פתח / צור מסמך Word" Margin="0,0,0,10" Click="OpenDocButton_Click" />
+                        <Button x:Name="SendEmailButton" Content="שלח מסמכים במייל" Margin="0,0,0,10" Style="{StaticResource SecondaryButton}" Click="SendEmailButton_Click" />
+                        <Button x:Name="SnapshotsButton" Content="גרסאות קודמות (גיבויים)" Style="{StaticResource SecondaryButton}" Click="SnapshotsButton_Click" />
+
+                        <TextBlock x:Name="DetailDocPathText" FontSize="12" Foreground="#64748B" Margin="0,14,0,0" FlowDirection="LeftToRight" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="#E2E8F0" Padding="14,6">
+            <TextBlock x:Name="StatusBarText" FontSize="12" Foreground="#334155" Text="מוכן" />
+        </Border>
+    </Grid>
+</Window>

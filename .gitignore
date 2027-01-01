@@ -1,0 +1,47 @@
+# .NET / Visual Studio / Build & Publish outputs
+bin/
+obj/
+publish/
+TestResults/
+.vs/
+.dotnet/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+*.WebView2/
+
+# Patient data, PoC snapshots, legacy data & databases (PHI / local runtime data)
+patients/
+poc_snapshots/
+sample_report/
+smartDoc/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.ffs_db
+
+# Logs & temporary / Office lock files
+*.log
+*.tmp
+~$*.docx
+~$*.xlsx
+
+# Python / legacy SmartDoc-master artifacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+Thumbs.db
+Desktop.ini
+.DS_Store

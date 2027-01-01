@@ -1,0 +1,59 @@
+<Window x:Class="SmartDoc.App.MigrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ייבוא נתונים מהמערכת הישנה"
+        Icon="pack://application:,,,/Assets/SmartDoc.ico"
+        Width="740" Height="600"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        Background="#F8FAFC">
+    <Border Margin="18" Padding="20" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                <TextBlock Text="ייבוא נתונים מהמערכת הישנה" FontSize="20" FontWeight="Bold" Foreground="#1E6091" />
+                <TextBlock Text="המערכת קוראת מהתיקייה הישנה בלבד ואינה משנה או מוחקת בה דבר. מומלץ להריץ בדיקת ניסיון לפני הייבוא."
+                           FontSize="13" Foreground="#475569" TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <Grid Grid.Row="1" Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="תיקיית מקור:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0" />
+                <TextBox x:Name="OldFolderBox" Grid.Column="1" FlowDirection="LeftToRight" Margin="0,0,10,0" />
+                <Button Grid.Column="2" Content="בחר תיקייה..." Style="{StaticResource SecondaryButton}" Click="BrowseButton_Click" />
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,14">
+                <Button x:Name="DryRunButton" Content="הרץ בדיקת ניסיון (Dry Run)" Click="DryRunButton_Click" Margin="0,0,10,0" />
+                <Button x:Name="ImportButton" Content="בצע ייבוא" IsEnabled="False" Click="ImportButton_Click" />
+            </StackPanel>
+
+            <Border Grid.Row="3" Background="#F8FAFC" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="12">
+                <TextBox x:Name="ReportBox"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         BorderThickness="0"
+                         Background="Transparent"
+                         FontSize="13"
+                         VerticalContentAlignment="Top"
+                         Text="בחר את התיקייה הישנה ולחץ על 'הרץ בדיקת ניסיון' כדי לראות דוח מפורט." />
+            </Border>
+
+            <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,14,0,0">
+                <Button Content="סגור" Width="100" Style="{StaticResource SecondaryButton}" Click="CloseButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
